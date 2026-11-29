@@ -1,10 +1,42 @@
-<!-- Before getting started, make sure you know some HTML/CSS 
-    You can use the 'google-messages' theme that comes with Guinevere,
-    however this theme is rather complicated in of itself. 
-    Remember. Start small, save, and keep building upon it. -->
-    
-<div id="template-container">
-    <div class="theme-example">
-        <p>Place HTML code here</p>
-    </div>
+<!--
+  Guinevere Theme Template
+  Start small: this file adds a compact top bar and a settings modal
+  that hosts SillyTavern's native panels via theme.createPanelWorkspace().
+  See ../google-messages-legacy for a minimal popover/modal theme,
+  or ../google-messages for a full responsive application shell.
+-->
+<div id="template-shell">
+	<header class="template-header">
+		<div class="template-title-group">
+			<strong id="template-chat-name">Welcome</strong>
+			<small id="template-persona-name">Persona</small>
+		</div>
+		<div class="template-actions">
+			<button type="button" id="template-settings-open" class="template-button">
+				Settings
+			</button>
+			<img id="template-persona-avatar" class="template-avatar" alt="Current persona">
+		</div>
+	</header>
+
+	<section id="template-settings-modal" class="template-overlay" hidden>
+		<div class="template-dialog" role="dialog" aria-modal="true" aria-labelledby="template-settings-title">
+			<div class="template-dialog-header">
+				<h2 id="template-settings-title">Settings</h2>
+				<button type="button" id="template-settings-close" class="template-icon-button" aria-label="Close settings">&times;</button>
+			</div>
+
+			<div class="template-options-bar">
+				<label class="template-checkbox">
+					<input type="checkbox" id="template-accent-toggle">
+					<span>Use template accent color</span>
+				</label>
+			</div>
+
+			<div class="template-settings-layout">
+				<nav id="template-settings-tabs" aria-label="Settings categories"></nav>
+				<div id="template-settings-panels"></div>
+			</div>
+		</div>
+	</section>
 </div>

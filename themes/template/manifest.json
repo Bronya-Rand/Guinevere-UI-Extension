@@ -1,15 +1,12 @@
 {
-    "name": "Sample Theme Template",
-    "version": "1.0.0",
-    "author": "YourName",
-    "type": "full",
-    "files": {
-        "css": [
-            "style.css"
-        ],
-        "html": [
-            "index.html"
-        ],
-        "js": "code.js"
-    }
+	"id": "template",
+	"name": "Sample Theme Template",
+	"version": "1.0.0",
+	"author": "YourName",
+	"type": "full",
+	"files": {
+		"css": ["style.css"],
+		"html": ["index.html"],
+		"js": "code.js"
+	}
 }
