@@ -1,6 +1,7 @@
 import {
 	event_types,
 	eventSource,
+	getRequestHeaders,
 	saveSettingsDebounced,
 } from "../../../../script.js";
 import { extension_settings, getContext } from "../../../extensions.js";
@@ -9,9 +10,11 @@ import {
 	extensionFolderPath,
 	extensionName,
 } from "./constants.js";
+import {
+	loadThemeRegistry,
+	uploadThemePack,
+} from "./helpers/theme-registry.js";
 import { createThemeSession } from "./helpers/theme-session.js";
-import { loadThemeRegistry, uploadThemePack } from "./helpers/theme-registry.js";
-import { getRequestHeaders } from "../../../../script.js";
 
 const loadedThemeElements = {
 	css: [],
@@ -35,15 +38,17 @@ function resolveThemeName(name) {
 }
 
 function loadSettings() {
-	const settings = (extension_settings[extensionName] = {
+	const settings = {
 		...defaultSettings,
 		...extension_settings[extensionName],
-	});
+	};
+	extension_settings[extensionName] = settings;
 
 	if (settings.settingsVersion < 1) {
 		const migrated = settings.theme === "google-messages";
 		if (migrated) settings.theme = "google-messages-legacy";
-		if (settings.lastSuccessfulTheme === "google-messages") settings.lastSuccessfulTheme = "google-messages-legacy";
+		if (settings.lastSuccessfulTheme === "google-messages")
+			settings.lastSuccessfulTheme = "google-messages-legacy";
 		settings.theme = resolveThemeName(settings.theme);
 		settings.lastSuccessfulTheme = resolveThemeName(
 			settings.lastSuccessfulTheme,
@@ -79,11 +84,22 @@ async function refreshThemes() {
 		const catalog = await loadThemeRegistry(selected);
 		const select = document.getElementById("guinevere-theme-select");
 		select.replaceChildren(new Option("Select a theme", ""));
-		for (const theme of catalog.themes) select.add(new Option(theme.name, theme.id));
+		for (const theme of catalog.themes)
+			select.add(new Option(theme.name, theme.id));
 		select.value = extension_settings[extensionName].theme;
-		$("#guinevere-import-theme").prop("disabled", !catalog.installer?.canImport);
-		$("#guinevere-import-status").text(catalog.installer?.canImport ? "Import a theme ZIP, then Apply Theme." : catalog.installer?.reason || "ZIP import needs the optional companion installer.");
-	} catch (error) { toastr.error(error.message, undefined, { escapeHtml: true }); }
+		$("#guinevere-import-theme").prop(
+			"disabled",
+			!catalog.installer?.canImport,
+		);
+		$("#guinevere-import-status").text(
+			catalog.installer?.canImport
+				? "Import a theme ZIP, then Apply Theme."
+				: catalog.installer?.reason ||
+						"ZIP import needs the optional companion installer.",
+		);
+	} catch (error) {
+		toastr.error(error.message, undefined, { escapeHtml: true });
+	}
 }
 
 async function importTheme(event) {
@@ -95,8 +111,12 @@ async function importTheme(event) {
 		extension_settings[extensionName].theme = result.id;
 		saveSettingsDebounced();
 		toastr.success("Theme imported. Click Apply Theme to activate it.");
-	} catch (error) { toastr.error(error.message, undefined, { escapeHtml: true }); }
-	finally { input.value = ""; await refreshThemes(); }
+	} catch (error) {
+		toastr.error(error.message, undefined, { escapeHtml: true });
+	} finally {
+		input.value = "";
+		await refreshThemes();
+	}
 }
 
 function onThemeApplyClick() {
@@ -311,7 +331,9 @@ $(document).ready(async () => {
 		$("#guinevere-reset").on("click", onThemeRemoveClick);
 		$("#guinevere-theme-select").on("change", onThemeTextChange);
 		$("#guinevere-refresh-themes").on("click", refreshThemes);
-		$("#guinevere-import-theme").on("click", () => $("#guinevere-theme-upload").trigger("click"));
+		$("#guinevere-import-theme").on("click", () =>
+			$("#guinevere-theme-upload").trigger("click"),
+		);
 		$("#guinevere-theme-upload").on("change", importTheme);
 		await refreshThemes();
 

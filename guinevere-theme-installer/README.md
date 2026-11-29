@@ -30,15 +30,15 @@ Use the existing Guinevere theme manifest, preferably with a stable `id`:
 
 ```json
 {
-  "id": "my-theme",
-  "name": "My Theme",
-  "version": "1.0.0",
-  "type": "full",
-  "files": {
-    "css": ["style.css"],
-    "html": ["index.html"],
-    "js": "code.js"
-  }
+	"id": "my-theme",
+	"name": "My Theme",
+	"version": "1.0.0",
+	"type": "full",
+	"files": {
+		"css": ["style.css"],
+		"html": ["index.html"],
+		"js": "code.js"
+	}
 }
 ```
 

@@ -1,4 +1,232 @@
-/* Place your CSS code here
- You can use the CSS in 'google-messages-legacy'
- for references. Rememeber to be mindful of
- mobile users! They might use your theme! */
+/*
+  Guinevere Theme Template Styles
+  - Scope selectors to body[data-guinevere-theme="template"] or #template-shell
+    so styles never leak when switching themes.
+  - Use --guinevere-* tokens to follow SillyTavern's active palette automatically.
+*/
+
+body[data-guinevere-theme="template"] {
+	--template-header-height: 56px;
+}
+
+body[data-guinevere-theme="template"] #sheld {
+	top: var(--template-header-height);
+	height: calc(100dvh - var(--template-header-height));
+	max-height: none;
+	background: var(--guinevere-chat-surface);
+	color: var(--guinevere-text);
+}
+
+#template-shell {
+	position: fixed;
+	inset: 0;
+	z-index: 31;
+	pointer-events: none;
+	color: var(--guinevere-text);
+	font-family: inherit;
+}
+
+#template-shell * {
+	box-sizing: border-box;
+}
+
+#template-shell [hidden] {
+	display: none !important;
+}
+
+#template-shell .template-header {
+	position: absolute;
+	inset: 0 0 auto;
+	height: var(--template-header-height);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 0 16px;
+	background: var(--guinevere-surface);
+	border-bottom: 1px solid var(--guinevere-border);
+	pointer-events: auto;
+}
+
+#template-shell .template-title-group {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+#template-shell .template-title-group strong {
+	font-size: 15px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#template-shell .template-title-group small {
+	font-size: 12px;
+	color: var(--guinevere-muted);
+}
+
+#template-shell .template-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+#template-shell .template-button,
+#template-shell .template-icon-button,
+#template-settings-tabs button {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--guinevere-border);
+	border-radius: 8px;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+#template-shell .template-button:hover,
+#template-shell .template-icon-button:hover,
+#template-settings-tabs button:hover {
+	border-color: var(--guinevere-accent);
+}
+
+#template-shell .template-avatar {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid var(--guinevere-border);
+}
+
+/* Modal overlay */
+#template-shell .template-overlay {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 20px;
+	background: rgba(0, 0, 0, 0.55);
+	pointer-events: auto;
+}
+
+#template-shell .template-dialog {
+	width: min(960px, 100%);
+	height: min(82dvh, 720px);
+	display: flex;
+	flex-direction: column;
+	background: var(--guinevere-surface);
+	border: 1px solid var(--guinevere-border);
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+#template-shell .template-dialog-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--guinevere-border);
+}
+
+#template-shell .template-dialog-header h2 {
+	margin: 0;
+	font-size: 18px;
+}
+
+#template-shell .template-options-bar {
+	padding: 10px 16px;
+	border-bottom: 1px solid var(--guinevere-border);
+	font-size: 14px;
+}
+
+#template-shell .template-checkbox {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+#template-shell .template-settings-layout {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+}
+
+#template-settings-tabs {
+	width: 210px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 10px;
+	border-right: 1px solid var(--guinevere-border);
+	overflow-y: auto;
+}
+
+#template-settings-tabs button {
+	text-align: left;
+	border-color: transparent;
+}
+
+#template-settings-tabs button.is-selected {
+	border-color: var(--guinevere-accent);
+	color: var(--guinevere-accent);
+}
+
+#template-settings-panels {
+	flex: 1;
+	min-width: 0;
+	padding: 14px 16px;
+	overflow-y: auto;
+}
+
+/* Reset ST's native drawer positioning so panels flow inside the modal */
+#template-settings-panels > .drawer-content {
+	position: static !important;
+	inset: auto !important;
+	width: auto !important;
+	max-width: 100% !important;
+	height: auto !important;
+	max-height: none !important;
+	min-width: 0 !important;
+	margin: 0;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	backdrop-filter: none;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 1000px) {
+	#template-shell .template-header {
+		padding-inline: max(12px, env(safe-area-inset-left, 0px))
+			max(12px, env(safe-area-inset-right, 0px));
+	}
+
+	#template-shell .template-overlay {
+		padding: 0;
+	}
+
+	#template-shell .template-dialog {
+		width: 100%;
+		height: 100dvh;
+		border-radius: 0;
+		border: none;
+	}
+
+	#template-shell .template-settings-layout {
+		flex-direction: column;
+	}
+
+	#template-settings-tabs {
+		width: 100%;
+		flex-direction: row;
+		border-right: none;
+		border-bottom: 1px solid var(--guinevere-border);
+		overflow-x: auto;
+	}
+
+	#template-settings-tabs button {
+		white-space: nowrap;
+	}
+}

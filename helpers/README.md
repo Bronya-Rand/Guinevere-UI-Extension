@@ -4,18 +4,18 @@ Guinevere passes a fresh session to `execute(theme)` on every application. Keep 
 
 ```js
 export function execute(theme) {
-    const root = theme.element("#my-theme");
-    const options = theme.settings.get({ sidebarWidth: 300 });
-    theme.setStyle(root, "--sidebar-width", `${options.sidebarWidth}px`);
-    theme.on("#sidebar-width", "change", event => {
-        const width = Number(event.target.value);
-        theme.settings.set({ sidebarWidth: width });
-        theme.setStyle(root, "--sidebar-width", `${width}px`);
-    });
-    theme.onST("personaChanged", () => {
-        const persona = theme.st.getPersona();
-        // Update your theme's profile markup here.
-    });
+	const root = theme.element("#my-theme");
+	const options = theme.settings.get({ sidebarWidth: 300 });
+	theme.setStyle(root, "--sidebar-width", `${options.sidebarWidth}px`);
+	theme.on("#sidebar-width", "change", (event) => {
+		const width = Number(event.target.value);
+		theme.settings.set({ sidebarWidth: width });
+		theme.setStyle(root, "--sidebar-width", `${width}px`);
+	});
+	theme.onST("personaChanged", () => {
+		const persona = theme.st.getPersona();
+		// Update your theme's profile markup here.
+	});
 }
 ```
 
@@ -23,16 +23,16 @@ export function execute(theme) {
 
 The loader calls an optional `disable(theme)` first, then disposes the session, then removes injected HTML and CSS. It also disposes a partially initialized session after an application error. A theme using only tracked helpers needs no `disable()` function.
 
-| Method | Behavior |
-|---|---|
-| `element(target)` | Resolve exactly one element from a CSS selector, DOM element, or one-element jQuery collection. Throws when missing or ambiguous. |
-| `on(target, events, handler)` | Register jQuery events on one or more targets with a session-specific namespace. Returns an asynchronous stop function. |
-| `onST(event, handler, { optional: false })` | Register an ST event and remove it on disposal. Returns a stop function. Unknown events throw unless optional. |
-| `observe(target, options, callback)` | Create a tracked MutationObserver; returns the observer. |
-| `timeout(callback, delay)` / `interval(callback, delay)` | Track a timer; return its native ID. |
-| `addCleanup(callback)` | Register custom synchronous or asynchronous cleanup; returns an asynchronous stop function. |
-| `signal` | AbortSignal aborted when disposal begins. Pass it to your own abortable requests. |
-| `active` / `disposed` | Whether changes are still accepted / cleanup has completed successfully. |
+| Method                                                   | Behavior                                                                                                                          |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `element(target)`                                        | Resolve exactly one element from a CSS selector, DOM element, or one-element jQuery collection. Throws when missing or ambiguous. |
+| `on(target, events, handler)`                            | Register jQuery events on one or more targets with a session-specific namespace. Returns an asynchronous stop function.           |
+| `onST(event, handler, { optional: false })`              | Register an ST event and remove it on disposal. Returns a stop function. Unknown events throw unless optional.                    |
+| `observe(target, options, callback)`                     | Create a tracked MutationObserver; returns the observer.                                                                          |
+| `timeout(callback, delay)` / `interval(callback, delay)` | Track a timer; return its native ID.                                                                                              |
+| `addCleanup(callback)`                                   | Register custom synchronous or asynchronous cleanup; returns an asynchronous stop function.                                       |
+| `signal`                                                 | AbortSignal aborted when disposal begins. Pass it to your own abortable requests.                                                 |
+| `active` / `disposed`                                    | Whether changes are still accepted / cleanup has completed successfully.                                                          |
 
 ST events accept enum keys such as `PERSONA_CHANGED`, raw values present in ST's event enum, and these aliases: `settingsUpdated`, `personaChanged`, `personaUpdated`, `chatChanged`, `userMessageRendered`, `characterMessageRendered`, `generationStarted`, `generationEnded`, `generationStopped`, and `onlineStatusChanged`.
 
@@ -42,14 +42,14 @@ These guarantees apply to changes made through the helpers. Register cleanup for
 
 ## Elements and reversible changes
 
-| Method | Behavior |
-|---|---|
-| `move(element, destination)` | Append a real element to a destination and mark its original position with a placeholder. Repeated moves retain its first original position. |
-| `movePanel(panel, destination)` | The same operation, with support for the semantic ST panel names below. |
-| `ownElement(element)` | Register a newly created element for removal after borrowed nodes are restored. Returns the DOM element. Use this for your own elements. |
-| `setStyle(element, property, value, priority = "")` | Remember and change one inline property. `null` removes it. Restores its original value and priority. |
-| `setClass(element, name, enabled = true)` | Remember and change one class membership. |
-| `setAttribute(element, name, value)` | Remember and change one attribute. `null` removes it. |
+| Method                                              | Behavior                                                                                                                                     |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `move(element, destination)`                        | Append a real element to a destination and mark its original position with a placeholder. Repeated moves retain its first original position. |
+| `movePanel(panel, destination)`                     | The same operation, with support for the semantic ST panel names below.                                                                      |
+| `ownElement(element)`                               | Register a newly created element for removal after borrowed nodes are restored. Returns the DOM element. Use this for your own elements.     |
+| `setStyle(element, property, value, priority = "")` | Remember and change one inline property. `null` removes it. Restores its original value and priority.                                        |
+| `setClass(element, name, enabled = true)`           | Remember and change one class membership.                                                                                                    |
+| `setAttribute(element, name, value)`                | Remember and change one attribute. `null` removes it.                                                                                        |
 
 Targets can be selectors, elements, or jQuery collections as accepted by `element()`. Repeated property changes remember the value before the first change. Unrelated properties/classes are preserved. Widgets and jQuery data survive normal DOM moves. A node cannot be borrowed simultaneously by two sessions.
 
@@ -57,12 +57,18 @@ Targets can be selectors, elements, or jQuery collections as accepted by `elemen
 
 ```js
 const workspace = theme.createPanelWorkspace({
-    target: "#settings-content",
-    selectedClass: "is-selected",
-    onSelect(selected, entries) { /* Optional theme-specific icon updates. */ },
+	target: "#settings-content",
+	selectedClass: "is-selected",
+	onSelect(selected, entries) {
+		/* Optional theme-specific icon updates. */
+	},
 });
 workspace.add({ panel: "worldInfo", button: "#world-info-button" });
-workspace.add({ panel: "personas", button: "#personas-button", display: "block" });
+workspace.add({
+	panel: "personas",
+	button: "#personas-button",
+	display: "block",
+});
 workspace.selectFirst();
 // Or workspace.select("personas"). Buttons also select their associated panel.
 ```
@@ -81,17 +87,17 @@ Themes provide their own option controls. No shared settings form or registry is
 
 Shared CSS variables follow ST's current colors through CSS `var()` references. They update when ST's palette changes, without saving or modifying ST's own theme settings.
 
-| Name | Guinevere CSS variable | ST source |
-|---|---|---|
-| `text` | `--guinevere-text` | `--SmartThemeBodyColor` |
-| `muted` | `--guinevere-muted` | `--SmartThemeEmColor` |
-| `surface` | `--guinevere-surface` | `--SmartThemeBlurTintColor` |
-| `chatSurface` | `--guinevere-chat-surface` | `--SmartThemeChatTintColor` |
-| `userSurface` | `--guinevere-user-surface` | `--SmartThemeUserMesBlurTintColor` |
-| `characterSurface` | `--guinevere-character-surface` | `--SmartThemeBotMesBlurTintColor` |
-| `border` | `--guinevere-border` | `--SmartThemeBorderColor` |
-| `accent` | `--guinevere-accent` | `--SmartThemeQuoteColor` |
-| `shadow` | `--guinevere-shadow` | `--SmartThemeShadowColor` |
+| Name               | Guinevere CSS variable          | ST source                          |
+| ------------------ | ------------------------------- | ---------------------------------- |
+| `text`             | `--guinevere-text`              | `--SmartThemeBodyColor`            |
+| `muted`            | `--guinevere-muted`             | `--SmartThemeEmColor`              |
+| `surface`          | `--guinevere-surface`           | `--SmartThemeBlurTintColor`        |
+| `chatSurface`      | `--guinevere-chat-surface`      | `--SmartThemeChatTintColor`        |
+| `userSurface`      | `--guinevere-user-surface`      | `--SmartThemeUserMesBlurTintColor` |
+| `characterSurface` | `--guinevere-character-surface` | `--SmartThemeBotMesBlurTintColor`  |
+| `border`           | `--guinevere-border`            | `--SmartThemeBorderColor`          |
+| `accent`           | `--guinevere-accent`            | `--SmartThemeQuoteColor`           |
+| `shadow`           | `--guinevere-shadow`            | `--SmartThemeShadowColor`          |
 
 Use these variables in theme CSS. Override them in a selector scoped to `body[data-guinevere-theme="your-theme-id"]`, or call `theme.appearance.override({ surface: "#131313", accent: "#8ab4f8" })`. Overrides applied through the helper restore on disposal. A `null` override removes that inline override during the session. Appearance overrides are temporary; persist a palette choice through `theme.settings` if desired.
 
