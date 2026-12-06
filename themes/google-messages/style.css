@@ -1859,6 +1859,7 @@ body[data-guinevere-theme="google-messages"] #chat {
 	min-height: 0;
 	max-height: none;
 	padding: 20px clamp(12px, 5vw, 88px);
+	background-color: transparent;
 }
 body[data-guinevere-theme="google-messages"] #form_sheld {
 	padding: 12px clamp(12px, 5vw, 88px) max(18px, env(safe-area-inset-bottom));
