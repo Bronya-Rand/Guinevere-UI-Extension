@@ -22,6 +22,11 @@ body[data-guinevere-theme="google-messages"][data-gm-navigation="closed"] {
 	--gm-sidebar: 0px;
 }
 
+body[data-guinevere-theme="google-messages"] #top-bar,
+body[data-guinevere-theme="google-messages"] #top-settings-holder {
+	display: none !important;
+}
+
 /* Native controls use the selected palette locally; ST's saved colors stay intact. */
 body[data-guinevere-theme="google-messages"] #sheld {
 	--SmartThemeBodyColor: var(--guinevere-text);
@@ -437,6 +442,11 @@ body[data-gm-navigation="closed"] #gm-sidebar {
 	box-shadow: none;
 	backdrop-filter: none;
 	transition: none;
+}
+#gm-settings-panels .scrollableInner {
+	height: auto;
+	max-height: none;
+	overflow-y: visible;
 }
 #gm-settings-panels .drag-grabber,
 #gm-settings-panels .panelControlBar {
@@ -1052,6 +1062,7 @@ body[data-guinevere-theme="google-messages"] .gm-settings-select2-menu {
 		background: transparent !important;
 		box-shadow: none !important;
 		filter: none;
+		z-index: 1;
 
 		&:dir(rtl) {
 			--gm-slider-direction: to left;

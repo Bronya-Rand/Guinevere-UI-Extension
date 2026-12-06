@@ -3,6 +3,12 @@ body[data-guinevere-theme="google-messages-legacy"] {
 	display: flex;
 }
 
+/* Keep top-bar hidden here in CSS over JS */
+body[data-guinevere-theme="google-messages-legacy"] #top-bar,
+body[data-guinevere-theme="google-messages-legacy"] #top-settings-holder {
+    display: none !important;
+}
+
 /* Google Messages PFP Settings Button */
 body[data-guinevere-theme="google-messages-legacy"]
 	#google-message-settings-icon {
@@ -326,6 +332,20 @@ body[data-guinevere-theme="google-messages-legacy"]
 }
 
 /* ST Fields */
+/* Removes nested-scrollbars on edge cases */
+body[data-guinevere-theme="google-messages-legacy"]
+    #google-st-preview .scrollableInner {
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+}
+
+/* Re-apply ST Firefox workaround */
+body[data-guinevere-theme="google-messages-legacy"]
+    #google-st-preview .neo-range-slider {
+    z-index: 1;
+}
+
 body[data-guinevere-theme="google-messages-legacy"]
 	#google-st-preview
 	> .drawer-content {

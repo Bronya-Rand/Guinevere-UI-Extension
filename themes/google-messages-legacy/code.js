@@ -1,7 +1,6 @@
 /** Apply the original profile-popover/settings-modal theme. */
 export async function execute(theme) {
 	const root = $(theme.element("#google-messages-container"));
-	const holder = theme.element("#top-settings-holder");
 	const options = root.find("#google-st-options");
 	const preview = root.find("#google-st-preview");
 	if (options.length !== 1 || preview.length !== 1) {
@@ -68,7 +67,5 @@ export async function execute(theme) {
 	theme.onST("settingsUpdated", setProfile);
 	theme.onST("personaChanged", setProfile, { optional: true });
 	theme.onST("personaUpdated", setProfile, { optional: true });
-	theme.setStyle(holder, "display", "none");
-	theme.setStyle("#top-bar", "display", "none");
 	// The loader disposes the session, restoring panels, styles, and listeners.
 }

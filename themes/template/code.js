@@ -89,10 +89,6 @@ export async function execute(theme) {
 		theme.onST(eventName, updateHeader, { optional: true });
 	}
 
-	// 5. Hide SillyTavern's default top bar while this theme is active.
-	theme.setStyle("#top-bar", "display", "none");
-	theme.setStyle("#top-settings-holder", "display", "none");
-
 	applyAppearance();
 	updateHeader();
 }

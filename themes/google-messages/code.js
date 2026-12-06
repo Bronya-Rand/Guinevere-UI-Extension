@@ -552,8 +552,6 @@ export async function execute(theme) {
 		},
 		{ optional: true },
 	);
-	theme.setStyle("#top-bar", "display", "none");
-	theme.setStyle("#top-settings-holder", "display", "none");
 	function syncLayout() {
 		setNavigation(!options.collapsed && !compactLayout.matches);
 		revealSettingsTab();

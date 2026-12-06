@@ -17,6 +17,11 @@ body[data-guinevere-theme="template"] #sheld {
 	color: var(--guinevere-text);
 }
 
+body[data-guinevere-theme="template"] #top-bar,
+body[data-guinevere-theme="template"] #top-settings-holder {
+	display: none !important;
+}
+
 #template-shell {
 	position: fixed;
 	inset: 0;
@@ -194,6 +199,16 @@ body[data-guinevere-theme="template"] #sheld {
 	border: none;
 	box-shadow: none;
 	backdrop-filter: none;
+}
+
+#template-settings-panels .scrollableInner {
+	height: auto;
+	max-height: none;
+	overflow-y: visible;
+}
+
+#template-settings-panels .neo-range-slider {
+	z-index: 1;
 }
 
 /* Mobile responsiveness */
