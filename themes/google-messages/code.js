@@ -380,10 +380,10 @@ export async function execute(theme) {
 	});
 	function update() {
 		const persona = theme.st.getPersona();
-		const context = theme.st.getContext();
 		const conversation = theme.st.getConversation();
 		const status = theme.st.getStatus();
-		const active = context.chatId !== undefined && context.chatId !== null;
+		const active =
+			conversation.chatId !== undefined && conversation.chatId !== null;
 		const conversationKind = active
 			? conversation.isGroup
 				? "group"
@@ -395,13 +395,14 @@ export async function execute(theme) {
 		find("#gm-profile-image").src = avatarSource(persona.avatarUrl);
 		find("#gm-persona-name").textContent = persona.name;
 		find("#gm-chat-name").textContent = active ? conversation.name : "Welcome";
-		find("#gm-chat-status").textContent = active
-			? status.generating
-				? "Generating…"
-				: conversation.isGroup
-					? "Group conversation"
-					: "Conversation"
-			: "Choose a conversation to get started";
+		const subtitle = find("#gm-chat-status");
+		const roster =
+			conversationKind === "group"
+				? (conversation.memberNames?.join(", ") ?? "")
+				: "";
+		subtitle.textContent = roster;
+		subtitle.title = roster;
+		subtitle.hidden = !roster;
 		// find("#gm-chat-actions").disabled = !active;
 		find("#gm-connection").textContent =
 			status.connection && status.connection !== "no_connection"
@@ -521,10 +522,11 @@ export async function execute(theme) {
 	for (const name of [
 		"settingsUpdated",
 		"personaChanged",
-		"generationStarted",
-		"generationEnded",
-		"generationStopped",
 		"onlineStatusChanged",
+		"GROUP_UPDATED",
+		"CHARACTER_EDITED",
+		"CHARACTER_RENAMED",
+		"CHARACTER_DELETED",
 	])
 		theme.onST(name, update, { optional: true });
 	theme.onST("personaUpdated", refreshAvatars, { optional: true });

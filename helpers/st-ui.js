@@ -3,6 +3,7 @@ import {
 	default_user_avatar,
 	isGenerating,
 } from "../../../../../script.js";
+import { getGroupNames } from "../../../../group-chats.js";
 import { setUserAvatar, user_avatar } from "../../../../personas.js";
 
 const panelSelectors = Object.freeze({
@@ -96,6 +97,7 @@ export function createSTUI(session, getContext) {
 				chatId: context.chatId,
 				isGroup,
 				name: entity?.name || context.name2 || "",
+				memberNames: isGroup ? getGroupNames() : [],
 				avatarUrl: isGroup
 					? entity?.avatar_url || default_avatar
 					: entity?.avatar

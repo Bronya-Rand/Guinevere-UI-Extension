@@ -176,19 +176,26 @@ body[data-gm-navigation="closed"] #gm-sidebar {
 	}
 }
 #gm-shell .gm-start {
-	align-self: center;
-	inline-size: 100%;
+	inline-size: fit-content;
 	display: flex;
 	justify-content: center;
-	gap: 14px;
+	min-block-size: 48px;
+	gap: 8px;
 	align-items: center;
-	padding: 20px 12px;
+	padding-block: 0;
+	padding-inline: 16px 22px;
 	white-space: nowrap;
-	border-radius: 24px;
+	border-radius: 16px;
 	background: var(--guinevere-accent);
 	color: #172c49;
-	font-size: 17px;
+	font-size: 0.95rem;
+	font-weight: 500;
+	margin-left: 10px;
 }
+#gm-shell .gm-start:hover:not(:disabled) {
+	background-color: color-mix(in srgb, var(--guinevere-accent) 92%, black);
+}
+
 #gm-sidebar nav {
 	display: flex;
 	flex-direction: column;
@@ -249,6 +256,9 @@ body[data-gm-navigation="closed"] #gm-sidebar {
 #gm-chat-status {
 	color: var(--guinevere-muted);
 	font-size: 11px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 #gm-back {
 	display: none !important;
@@ -1946,9 +1956,24 @@ body[data-guinevere-theme="google-messages"] #chat:not([data-gm-conversation]) {
 		.chatActions {
 			margin-inline-start: auto;
 		}
-		.chatActions button {
+		.chatActions button.menu_button {
 			min-inline-size: 32px;
 			padding-inline: 0;
+			border-color: transparent;
+			background-color: transparent;
+
+			&:is(:hover, :focus-visible, .active) {
+				background-color: color-mix(
+					in srgb,
+					var(--guinevere-text) 12%,
+					transparent
+				);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--guinevere-accent);
+				outline-offset: -2px;
+			}
 		}
 		.openTemporaryChat {
 			background: color-mix(
@@ -2041,6 +2066,7 @@ body[data-guinevere-theme="google-messages"] #chat:not([data-gm-conversation]) {
 					padding-bottom: 0;
 					margin-inline-end: 9px;
 					margin-block-start: 17px;
+					align-self: end;
 
 					> .avatar,
 					> .avatar img {

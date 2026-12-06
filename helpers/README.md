@@ -109,7 +109,7 @@ Use these variables in theme CSS. Override them in a selector scoped to `body[da
 
 `theme.st.listPersonas()` returns registered personas as `{ name, avatar, avatarUrl }` records. `await theme.st.selectPersona(avatar)` switches through ST's persona function, rejects unavailable personas, and requires an active session.
 
-`theme.st.getConversation()` returns `{ characterId, groupId, chatId, isGroup, name, avatarUrl }`.
+`theme.st.getConversation()` returns `{ characterId, groupId, chatId, isGroup, name, memberNames, avatarUrl }`. `memberNames` lists the characters in the selected group in roster order.
 
 `theme.st.getStatus()` returns `{ connection, api, generating }`, with ST's raw connection status. It does not infer whether a named connection is usable.
 
