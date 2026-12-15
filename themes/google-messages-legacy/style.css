@@ -397,6 +397,10 @@ body[data-guinevere-theme="google-messages-legacy"]
 
 body[data-guinevere-theme="google-messages-legacy"] #sheld {
 	border-radius: 15px;
+}
+
+/* Prome positions and sizes the chat panel while its stage is active. */
+body[data-guinevere-theme="google-messages-legacy"]:not(.prome-vn-active) #sheld {
 	height: 100%;
 	top: unset;
 	max-height: unset;
